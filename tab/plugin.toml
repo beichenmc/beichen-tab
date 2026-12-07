@@ -43,12 +43,6 @@ sub = [
 "tab scoreboard" = "tab.scoreboard.toggle"
 "tab bossbar" = "tab.bossbar.toggle"
 "sb" = "tab.scoreboard.toggle"
-"scoreboard toggle" = "tab.scoreboard.toggle"
-"scoreboard on" = "tab.scoreboard.toggle"
-"scoreboard off" = "tab.scoreboard.toggle"
-"bossbar toggle" = "tab.bossbar.toggle"
-"bossbar on" = "tab.bossbar.toggle"
-"bossbar off" = "tab.bossbar.toggle"
 
 [permissions]
 "tab.admin" = "op"
