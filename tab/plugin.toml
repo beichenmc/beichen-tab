@@ -1,0 +1,62 @@
+# beichen-tab — Tablist, nametag, sidebar scoreboard, and bossbar plugin.
+# Config: plugins/tab/config.yml, toggles: plugins/tab/toggles.yml
+
+[[command]]
+name = "tab"
+sub = [
+  { path = "reload" },
+  { path = "scoreboard", args = [{ name = "state", type = "word" }] },
+  { path = "bossbar", args = [{ name = "state", type = "word" }] },
+  { path = "debug", args = [{ name = "player", type = "word" }] },
+]
+
+[[command]]
+name = "sb"
+sub = [
+  { path = "toggle" },
+  { path = "on" },
+  { path = "off" },
+]
+
+[[command]]
+name = "scoreboard"
+replaces-builtin = true
+sub = [
+  { path = "toggle" },
+  { path = "on" },
+  { path = "off" },
+]
+
+[[command]]
+name = "bossbar"
+replaces-builtin = true
+sub = [
+  { path = "toggle" },
+  { path = "on" },
+  { path = "off" },
+]
+
+[command-permissions]
+"tab" = ["tab.admin", "tab.reload", "tab.debug", "tab.scoreboard.toggle", "tab.bossbar.toggle"]
+"tab reload" = ["tab.admin", "tab.reload"]
+"tab debug" = ["tab.admin", "tab.debug"]
+"tab scoreboard" = "tab.scoreboard.toggle"
+"tab bossbar" = "tab.bossbar.toggle"
+"sb" = "tab.scoreboard.toggle"
+"scoreboard toggle" = "tab.scoreboard.toggle"
+"scoreboard on" = "tab.scoreboard.toggle"
+"scoreboard off" = "tab.scoreboard.toggle"
+"bossbar toggle" = "tab.bossbar.toggle"
+"bossbar on" = "tab.bossbar.toggle"
+"bossbar off" = "tab.bossbar.toggle"
+
+[permissions]
+"tab.admin" = "op"
+"tab.reload" = "op"
+"tab.debug" = "op"
+"tab.scoreboard.toggle" = "true"
+"tab.bossbar.toggle" = "true"
+
+[limits]
+memory_mib = 32
+call_budget_ms = 25

@@ -1,0 +1,11 @@
+[package]
+name = "tab-core"
+description = "Pure-Rust configuration, placeholder, sorting, animation, and packet-diff engine for beichen-tab."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_yaml.workspace = true
