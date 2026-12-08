@@ -2,7 +2,7 @@
 
 Independent Rust/WASM tablist, nametag, sidebar scoreboard, and bossbar plugin for BeichenMC with TAB-compatible configuration, placeholders, group sorting, and toggle commands.
 
-Target runtime: **BeichenMC `v0.2.0-mc26.3`** (`beichenmc:plugin@0.14.0` + `beichenmc:team-nametag@0.1.0` / `wasm32-wasip2`).
+Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` + `beichenmc:team-nametag@0.1.0` / `wasm32-wasip2`).
 
 ## Features
 
