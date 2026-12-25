@@ -1,45 +1,31 @@
-# beichen-tab
+# Beichen Tab
 
-Independent Rust/WASM tablist, nametag, sidebar scoreboard, and bossbar plugin for BeichenMC with TAB-compatible configuration, placeholders, group sorting, and toggle commands.
+Native Blood HUD plugin for BeichenMC managing the tab list, nametag team sorting, sidebar scoreboards, and bossbars.
 
-Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` + `beichenmc:team-nametag@0.1.0` / `wasm32-wasip2`).
+**v1.0.0-alpha.1 · BeichenMC v1.0.0-alpha.1 · Linux x86_64 · MIT**
 
-## Features
+Updates player tab list headers/footers, team-sorted nametags, sidebar scoreboards, and bossbar HUD elements with per-player toggles and reload-safe state.
 
-- **Animated Tablist Header & Footer**: multi-line MiniMessage / legacy `&` formatting, timed frame rotation, per-world overrides, and built-in placeholders (`%player%`, `%world%`, `%world_id%`, `%online%`, `%max_players%`, `%tps%`, `%ping%`, `%group%`, `%prefix%`, `%suffix%`, `%x%`, `%y%`, `%z%`, `%health%`, `%max_health%`).
-- **Group-Sorted Tablist & Floating Nametags**: deterministic weight/order scoreboard teams + `beichenmc:team-nametag@0.1.0` (`always`, `never`, `for-other-teams`) and per-world nametag hiding, reading primary group and rank prefix/suffix from the active permissions snapshot.
-- **Per-World / Per-Group Sidebar Scoreboards**: priority-ordered boards with optional `||` right-aligned value columns and persistent per-player toggles (`/sb` / `/scoreboard toggle`).
-- **Configurable Bossbars**: color, style, animated frames, static or dynamic progress (`tps`, `online`, `health`, or `0.0..=1.0`), world/permission filters, and `/bossbar toggle`.
-- **Zero-Redundancy Packet Diffing**: unchanged header/footer, tablist names, team definitions, sidebar rows, and bossbars emit zero packets; the periodic refresh timer stops automatically when 0 players are online.
+Commands: `/tab <reload|debug [player]|scoreboard [toggle|on|off]|bossbar [toggle|on|off]>`, `/sb [toggle|on|off]`, and `/bossbar` (`/bb`).
 
-## Commands & Permissions
+Native package: `xb_tab` (live-reloadable, `caps: []`).
 
-| Command | Permission | Description |
-|---|---|---|
-| `/tab reload` | `tab.reload` / `tab.admin` | Reload `plugins/tab/config.yml` and refresh all viewers |
-| `/tab debug [player]` | `tab.debug` / `tab.admin` | Inspect resolved group, team, sidebar, and bossbar state |
-| `/tab scoreboard [toggle\|on\|off]` / `/sb` / `/scoreboard toggle` | `tab.scoreboard.toggle` | Toggle personal sidebar scoreboard |
-| `/tab bossbar [toggle\|on\|off]` / `/bossbar toggle` | `tab.bossbar.toggle` | Toggle personal bossbars |
+## Install
 
-## Build & Test
+Download `xb_tab.so` and `SHA256SUMS` from the [alpha release](https://github.com/beichenmc/beichen-tab/releases/tag/v1.0.0-alpha.1). Run `sha256sum -c SHA256SUMS` in the download directory. With the server stopped, copy the verified libraries into `plugins/` and start BeichenMC with `--plugin-dir ./plugins`. Replace files with the same names rather than loading duplicate copies.
 
-```bash
-rustup target add wasm32-wasip2
-cargo build --release -p tab --target wasm32-wasip2
+Native plugins run in the server process. Only load trusted code. Back up your data and test in a separate server directory before migrating; this alpha does not guarantee feature or data compatibility with [Rust/WASM v0.5](https://github.com/beichenmc/beichen-tab/tree/rust-v0.5).
+
+## Build and test
+
+Install [Blood 0.0.23](https://github.com/anomalyco/blood/releases/tag/v0.0.23), Clang 16+ and GNU binutils. From the repository root:
+
+```sh
+./build.sh
 ```
 
-Output component: `target/wasm32-wasip2/release/tab.wasm` (deploy alongside `tab/plugin.toml` as `tab.toml`).
-
-### Host unit tests (`tab-core`)
-
-```bash
-cargo test --target x86_64-pc-windows-gnu -p tab-core
-```
+This checks and tests the workspace, then writes the native libraries and checksums to `dist/`. The [BeichenMC SDK snapshot](https://github.com/beichenmc/beichenmc/tree/e2c9d90a37ef1d018fd225722fb59e318aa90fee/pkg/xb_api) is included in `vendor/` with `xb_math`. No engine checkout or Rust toolchain is required.
 
 ## Interoperability Notice
 
-This is an independent Rust implementation built for BeichenMC. No upstream source code is copied or bundled. Not affiliated with or endorsed by TAB or its authors.
-
-## License
-
-MIT License (see `LICENSE`).
+This is an independent Blood implementation for BeichenMC. No third-party plugin source is bundled. Command and protocol names identify compatibility only; no affiliation or endorsement is implied.
